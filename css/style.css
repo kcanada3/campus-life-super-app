@@ -253,19 +253,110 @@ header {
     padding: 8px 12px;
 }
 
-/* design for smaller screens */
+/* allows the header to grow and keep navigation under the title */
+@media (max-width: 1024px) {
+    header {
+        height: auto;
+        padding: 16px;
+    }
+
+    .title-row {
+        position: static;
+        padding-left: 0;
+        gap: 12px;
+    }
+
+    .title-row .hornet-class {
+        width: 64px;
+        height: 64px;
+        flex-shrink: 0;
+    }
+
+    .title {
+        min-width: 0;
+        margin: 0;
+        font-size: clamp(1.25rem, 4vw, 1.875rem);
+    }
+
+    .top-nav {
+        position: static;
+        margin-top: 16px;
+    }
+
+    .top-nav ul {
+        flex-wrap: wrap;
+        gap: 8px 24px;
+    }
+
+    .top-nav a {
+        display: block;
+        padding: 8px 0;
+    }
+}
+
+/* design for smaller screens; stacks the content on smaller screens */
 @media (max-width: 768px) {
-    .event-filters,
-    .study-filters {
+    main {
+        padding: 0 16px;
+    }
+
+    main section {
+        padding: 20px;
+    }
+
+    .home-section {
         flex-direction: column;
         align-items: stretch;
+        gap: 20px;
+    }
+
+    .home-text,
+    .campus-class {
+        width: 100%;
+        max-width: none;
+    }
+
+    .campus-class {
+        height: auto;
+        max-height: 280px;
+        object-fit: cover;
     }
 
     .card-row {
         flex-direction: column;
     }
 
+    .card-row > section {
+        width: 100%;
+    }
+
     .event-calendar {
         grid-template-columns: 1fr;
+    }
+
+    .event-filters,
+    .study-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-group {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .filter-group input,
+    .filter-group select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .calendar-event time {
+        flex-shrink: 0;
+    }
+
+    .event-details {
+        min-width: 0;
+        overflow-wrap: anywhere;
     }
 }
