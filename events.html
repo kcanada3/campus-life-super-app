@@ -12,6 +12,9 @@
 
         <!-- Link to the stylesheet called style.css -->
         <link rel="stylesheet" href="./css/style.css" />
+
+        <!-- Load the search and filter functionality -->
+        <script src="./js/script.js" defer></script>
     </head>
     <body>
         <div class="container-fluid px-0">
@@ -52,8 +55,10 @@
                             <option value="">All categories</option>
                             <option value="athletics">Athletics</option>
                             <option value="arts">Arts</option>
-                            <option value="academic">Academic</option>
+                            <option value="academics">Academic</option>
                             <option value="social">Social</option>
+                            <option value="community">Community</option>
+                            <option value="information-session">Information Session</option>
                         </select>
                     </div>
 
@@ -63,23 +68,9 @@
                     </div>
                 </form>
 
-                <!-- Event Cards -->
-                <div class="card-row">
-                    <!-- These are the event cards with the event information -->
-                    <section class="col-md-4">
-
-                    </section>
-
-                    <!-- This is the campus events card -->
-                    <section class="col-md-4">
-
-                    </section>
-
-                    <!-- This is the dining services card -->
-                    <section class="col-md-4">
-
-                    </section>
-                </div>
+                <!-- Javascript displays matching events -->
+                <p id="event-count" role="status"></p>
+                <div id="event-results" class="event-calendar"></div>
             </main>
         </div>
     </body>
