@@ -253,6 +253,25 @@ header {
     padding: 8px 12px;
 }
 
+/* weather temperature styling */
+.weather-temp {
+    margin: 12px 0;
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+/* footer syling */
+.site-footer {
+    padding: 24px 16px;
+    text-align: center;
+    border-top: 1px solid #303849;
+}
+
+.site-footer a {
+    color: white;
+    text-underline-offset: 4px;
+}
+
 /* allows the header to grow and keep navigation under the title */
 @media (max-width: 1024px) {
     header {
