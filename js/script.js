@@ -220,3 +220,109 @@ function formatDate(dateString) {
         year: "numeric"
     });
 }
+
+//convert API numeric weather codes to readable conditions
+function getWeatherDescription(code) {
+    switch (code) {
+        case 0:
+            return "Clear skies";
+        case 1:
+            return "Mostly clear";
+        case 2:
+            return "Partly cloudy";
+        case 3:
+            return "Overcast";
+        case 45:
+        case 48:
+            return "Fog";
+        case 51:
+        case 53:
+        case 55:
+            return "Drizzle";
+        case 56:
+        case 57:
+            return "Freezing drizzle";
+        case 61:
+        case 63:
+        case 65:
+            return "Rain";
+        case 66:
+        case 67:
+            return "Freezing rain";
+        case 71:
+        case 73:
+        case 75:
+        case 77:
+            return "Snow";
+        case 80:
+        case 81:
+        case 82:
+            return "Rain showers";
+        case 85:
+        case 86:
+            return "Snow showers";
+        case 95:
+        case 97:
+            return "Thunderstorms";
+        case 96:
+        case 99:
+            return "Thunderstorms with hail";
+        default:
+            return "Conditions unavailable";
+    }
+}
+
+//fetch Lynchburg weather and update homepage weather section
+async function loadWeather() {
+    const temperature = document.querySelector("#weather-temp");
+    const description = document.querySelector("#weather-desc");
+    const range = document.querySelector("#weather-range");
+
+    //only run on pages containing the weather section
+    if(!temperature || !description || !range) {
+        return;
+    }
+
+    const parameters = new URLSearchParams({
+        latitude: "37.4138",
+        longitude: "-79.1422",
+        current: "temperature_2m,weather_code",
+        daily: "temperature_2m_max,temperature_2m_min",
+        temperature_unit: "fahrenheit",
+        timezone: "America/New_York",
+        forecast_days: "1"
+    });
+
+    const url = `https://api.open-meteo.com/v1/forecast?${parameters}`;
+    
+    try {
+        const response = await fetch(url);
+
+        if(!response.ok) {
+            throw new Error(`Weather request failed: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        const currentTemp = data.current?.temperature_2m;
+        const high = data.daily?.temperature_2m_max?.[0];
+        const low = data.daily?.temperature_2m_min?.[0];
+
+        //check for missing values before displaying temperatures
+        if(![currentTemp, high, low].every(Number.isFinite)) {
+            throw new Error("Weather response is missing temperature data.");
+        }
+
+        temperature.textContent = `${Math.round(currentTemp)}°F`;
+        description.textContent = getWeatherDescription(data.current.weather_code);
+        range.textContent = `High: ${Math.round(high)}°F | Low: ${Math.round(low)}°F`;
+    } catch(error) {
+        temperature.textContent = "—"
+        description.textContent = "Weather is unavailable right now.";
+        range.textContent = "Use the full forecast link below.";
+
+        console.error("Unable to load weather:", error);
+    }
+}
+
+loadWeather();

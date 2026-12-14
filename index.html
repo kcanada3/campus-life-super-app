@@ -3,15 +3,22 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Campus Life Super App</title>
+        <title>Home | Campus Life</title>
 
         <!-- Link to Bootstrap -->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" 
         rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" 
         crossorigin="anonymous">
 
+        <!-- Link to the Lato font -->
+        <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap"
+            rel="stylesheet">
+
         <!-- Link to the stylesheet called style.css -->
         <link rel="stylesheet" href="./css/style.css" />
+
+        <!-- connect JavaScript functionality -->
+        <script src="./js/script.js" defer></script>
     </head>
     <body>
         <div class="container-fluid px-0">
@@ -48,9 +55,17 @@
                     <!-- This is the weather information card -->
                     <section class="col-md-4">
                         <h3>Lynchburg, Virginia</h3>
-                        <h1>55°F</h1>
-                        <p>Sunny ⋅ High: 57°F | Low: 39°F</p>
+                        <div role="status">
+                            <p id="weather-temp" class="weather-temp">—</p>
+                            <p id="weather-desc" class="weather-desc">Loading weather...</p>
+                            <p id="weather-range"></p>
+                        </div>
                         <a class="link-style" href="https://weather.com/us/virginia/city/lynchburg/today">View Full Forecast</a>
+                        <p>
+                            <small>
+                                Weather data provided by <a class="link-style" href="https://open-meteo.com/">Open-Meteo</a>
+                            </small>
+                        </p>
                     </section>
 
                     <!-- This is the study spots card -->
